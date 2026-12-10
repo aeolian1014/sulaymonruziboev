@@ -1,0 +1,648 @@
+/* ==========================================================================
+   VYLIRIA — Midnight Vinyl & Amber Gold studio aesthetic
+   Distinct from the main portfolio's tech-noir look: warm analog studio.
+   ========================================================================== */
+
+:root {
+  --v-bg: #0b0907;
+  --v-bg-2: #14100b;
+  --v-card: rgba(25, 20, 15, 0.72);
+  --v-border: rgba(232, 168, 73, 0.16);
+  --v-border-strong: rgba(232, 168, 73, 0.36);
+  --v-amber: #e8a849;
+  --v-amber-bright: #f7c979;
+  --v-copper: #c86428;
+  --v-ink: #f6efe2;
+  --v-muted: #a99b86;
+  --v-dim: #6f6354;
+}
+
+body.vyliria-page {
+  background:
+    radial-gradient(1200px 700px at 78% 12%, rgba(232, 168, 73, 0.11), transparent 60%),
+    radial-gradient(900px 600px at 14% 55%, rgba(200, 100, 40, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--v-bg) 0%, #0e0b08 50%, var(--v-bg) 100%);
+  color: var(--v-ink);
+}
+
+.vyliria-page .nav {
+  background: rgba(11, 9, 7, 0.72);
+  border-color: var(--v-border);
+}
+
+.vyliria-page .progress span {
+  background: linear-gradient(90deg, var(--v-copper), var(--v-amber-bright));
+}
+
+.v-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--pad, clamp(20px, 4vw, 48px));
+}
+
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+.v-hero {
+  position: relative;
+  padding: clamp(120px, 14vw, 168px) 0 clamp(72px, 8vw, 110px);
+  overflow: hidden;
+}
+
+.v-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+}
+
+.v-back {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  color: var(--v-muted);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  margin-bottom: 28px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.v-back svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.v-back:hover {
+  color: var(--v-amber-bright);
+  transform: translateX(-3px);
+}
+
+.v-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(232, 168, 73, 0.09);
+  border: 1px solid var(--v-border);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v-amber-bright);
+  margin-bottom: 22px;
+}
+
+.v-kicker__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--v-amber);
+  box-shadow: 0 0 12px var(--v-amber);
+}
+
+.v-title {
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: clamp(44px, 6.2vw, 78px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  margin: 0 0 22px;
+}
+
+.v-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--v-amber-bright);
+  background: linear-gradient(120deg, #f7c979 0%, #e8a849 55%, #c86428 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.v-lede {
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.65;
+  color: var(--v-muted);
+  max-width: 56ch;
+  margin: 0 0 32px;
+}
+
+.v-lede strong {
+  color: var(--v-ink);
+  font-weight: 500;
+}
+
+.v-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.v-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.v-btn--amber {
+  background: linear-gradient(135deg, var(--v-amber-bright), var(--v-amber));
+  color: #161008;
+  box-shadow: 0 12px 32px rgba(232, 168, 73, 0.25);
+}
+
+.v-btn--amber:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(232, 168, 73, 0.36);
+}
+
+.v-btn--ghost {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--v-border-strong);
+  color: var(--v-ink);
+}
+
+.v-btn--ghost:hover {
+  background: rgba(232, 168, 73, 0.1);
+  border-color: var(--v-amber);
+}
+
+.v-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+/* ── Turntable / Vinyl Stage ─────────────────────────────────────────────── */
+.v-stage {
+  position: relative;
+  background: linear-gradient(160deg, rgba(28, 22, 15, 0.9), rgba(14, 11, 8, 0.95));
+  border: 1px solid var(--v-border);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 224, 170, 0.08);
+}
+
+.v-turntable {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0 24px;
+}
+
+.v-disc {
+  position: relative;
+  width: clamp(220px, 24vw, 290px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #1b1611 0 19%, transparent 19.5%),
+    repeating-radial-gradient(circle at center, #0e0c0a 0 2px, #17130f 2px 4px);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.05),
+    0 0 60px rgba(232, 168, 73, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: v-spin 11s linear infinite;
+  animation-play-state: paused;
+}
+
+.v-disc.is-playing {
+  animation-play-state: running;
+}
+
+.v-disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    transparent 0deg,
+    rgba(255, 226, 176, 0.08) 38deg,
+    transparent 80deg,
+    transparent 185deg,
+    rgba(255, 226, 176, 0.06) 220deg,
+    transparent 265deg
+  );
+  pointer-events: none;
+}
+
+.v-label {
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f7c979, #d4882a 70%, #8f4c16 100%);
+  color: #191107;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  box-shadow: inset 0 0 0 2px rgba(25, 17, 7, 0.25);
+  position: relative;
+}
+
+.v-label::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0b0907;
+  margin-top: 4px;
+}
+
+.v-label b {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.v-label span {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+}
+
+.v-arm {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 14px;
+  height: 130px;
+  transform-origin: 7px 7px;
+  transform: rotate(-28deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.v-arm.is-playing {
+  transform: rotate(-8deg);
+}
+
+.v-arm::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e8a849, #6e4a1b);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.v-arm::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 6px;
+  width: 4px;
+  height: 114px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #b89f7d, #5e5040);
+}
+
+@keyframes v-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Live Visualizer & Mixer ─────────────────────────────────────────────── */
+.v-viz {
+  width: 100%;
+  height: 74px;
+  display: block;
+  border-radius: 14px;
+  background: rgba(8, 6, 4, 0.7);
+  border: 1px solid rgba(232, 168, 73, 0.12);
+  margin-bottom: 16px;
+}
+
+.v-mixer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v-track-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.v-track-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--v-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v-track-yt {
+  font-size: 11.5px;
+  color: var(--v-amber-bright);
+  text-decoration: none;
+  flex-shrink: 0;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.v-track-yt:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.v-seek {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.v-seek__fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--v-copper), var(--v-amber-bright));
+  transition: width 0.1s linear;
+}
+
+.v-track-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.v-bpm {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--v-dim);
+  letter-spacing: 0.06em;
+}
+
+/* ── Footer override — Midnight Vinyl & Amber Gold ─────────────────────── */
+.vyliria-page .foot {
+  background:
+    radial-gradient(800px 320px at 50% 0%, rgba(232, 168, 73, 0.07), transparent 70%),
+    #090705;
+  border-top: 1px solid var(--v-border);
+}
+
+.vyliria-page .foot::before {
+  background: linear-gradient(90deg, transparent, rgba(232, 168, 73, 0.75), rgba(200, 100, 40, 0.55), transparent);
+}
+
+.vyliria-page .foot__col h2 {
+  color: var(--v-amber);
+}
+
+.vyliria-page .foot__col a:hover,
+.vyliria-page .foot__mail:hover {
+  color: var(--v-amber-bright);
+}
+
+.vyliria-page .foot__bar {
+  border-top-color: rgba(232, 168, 73, 0.12);
+}
+
+.vyliria-page .foot__top:hover {
+  border-color: var(--v-amber);
+  color: var(--v-amber-bright);
+}
+
+/* ── Chapters / Story ────────────────────────────────────────────────────── */
+.v-section {
+  padding: clamp(56px, 7vw, 96px) 0;
+  border-top: 1px solid rgba(232, 168, 73, 0.1);
+}
+
+.v-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.v-sec-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v-amber);
+  margin: 0 0 10px;
+}
+
+.v-h2 {
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.v-h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--v-amber-bright);
+}
+
+.v-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.v-chapter {
+  background: var(--v-card);
+  border: 1px solid var(--v-border);
+  border-radius: 22px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.v-chapter:hover {
+  border-color: var(--v-border-strong);
+  transform: translateY(-3px);
+}
+
+.v-chapter__num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--v-amber);
+  letter-spacing: 0.1em;
+}
+
+.v-chapter h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--v-ink);
+}
+
+.v-chapter p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--v-muted);
+  margin: 0;
+}
+
+/* ── FL Studio Rack ──────────────────────────────────────────────────────── */
+.v-rack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.v-daw {
+  background: linear-gradient(160deg, rgba(24, 19, 14, 0.92), rgba(14, 11, 8, 0.95));
+  border: 1px solid var(--v-border);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.v-daw__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(232, 168, 73, 0.12);
+}
+
+.v-daw__top b {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--v-ink);
+}
+
+.v-daw__top span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--v-amber-bright);
+  background: rgba(232, 168, 73, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.v-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.v-track {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.v-track__name {
+  font-size: 13px;
+  color: var(--v-ink);
+}
+
+.v-track__bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  border: 1px solid rgba(232, 168, 73, 0.1);
+}
+
+.v-track__bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--v-copper), var(--v-amber-bright));
+}
+
+.v-track__pct {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--v-muted);
+}
+
+.v-yt-card {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(232, 168, 73, 0.18), transparent 55%),
+    linear-gradient(155deg, rgba(32, 24, 15, 0.94), rgba(16, 12, 8, 0.96));
+  border: 1px solid var(--v-border-strong);
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.v-yt-card h3 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+.v-yt-card p {
+  color: var(--v-muted);
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.v-yt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.v-yt-meta span {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--v-border);
+  color: var(--v-ink);
+}
+
+@media (max-width: 920px) {
+  .v-hero__grid,
+  .v-chapters,
+  .v-rack {
+    grid-template-columns: 1fr;
+  }
+  .v-track {
+    grid-template-columns: 120px 1fr auto;
+  }
+}
