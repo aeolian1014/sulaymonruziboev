@@ -727,7 +727,7 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
 }
 .hobbies-trigger{
   position:fixed; right:0; top:50%; transform:translateY(-50%);
-  width:56px; height:184px;
+  width:48px; height:136px;
   pointer-events:auto; touch-action:pan-y; user-select:none;
   filter:drop-shadow(-10px 8px 22px rgba(0,0,0,.65));
   transition:transform .42s var(--ease-out), filter .35s, opacity .28s ease;
@@ -762,20 +762,11 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
 .hobbies-tab{
   position:relative; z-index:1; width:100%; height:100%;
   cursor:pointer; background:none; border:0; color:var(--ink);
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
-  padding:24px 6px 24px 12px;
-}
-.hobbies-tab__grip{
-  position:absolute; left:11px; top:50%; transform:translateY(-50%);
-  width:2.5px; height:24px; border-radius:999px;
-  background:rgba(247,201,121,.38);
-  transition:background .3s, height .3s, box-shadow .3s;
-}
-.hobbies-dock.is-tucked .hobbies-tab__grip{
-  background:#f7c979; height:36px; box-shadow:0 0 10px #e8a849;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  padding:16px 4px 16px 10px;
 }
 .hobbies-tab__dot{
-  width:7px; height:7px; border-radius:50%;
+  width:6px; height:6px; border-radius:50%;
   background:#f7c979; box-shadow:0 0 10px #e8a849, 0 0 18px rgba(232,168,73,.55);
   transition:transform .3s var(--ease-out), box-shadow .3s;
 }
@@ -785,11 +776,11 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
 }
 .hobbies-tab__text{
   writing-mode:vertical-rl; transform:rotate(180deg);
-  font:600 10px/1 var(--font-display); letter-spacing:.22em; color:#f7c979;
+  font:600 9.5px/1 var(--font-display); letter-spacing:.2em; color:#f7c979;
   transition:letter-spacing .35s var(--ease-out), color .25s;
 }
 .hobbies-trigger:hover .hobbies-tab__text{
-  letter-spacing:.26em; color:#ffe0a3;
+  letter-spacing:.24em; color:#ffe0a3;
 }
 .hobbies-panel{
   pointer-events:none; touch-action:pan-y;
