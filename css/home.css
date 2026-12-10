@@ -721,79 +721,55 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
 }
 
 
-/* ── persistent side HOBBIES dock (single morphing edge shell) ─ */
+/* ── persistent side HOBBIES dock (edge-attached drawer) ───── */
 .hobbies-dock{
   position:fixed; inset:0; z-index:95; pointer-events:none;
 }
-.hobbies-shell{
+.hobbies-trigger{
   position:fixed; right:0; top:50%; transform:translateY(-50%);
   width:48px; height:136px;
   pointer-events:auto; touch-action:pan-y; user-select:none;
-  border-radius:0;
   filter:drop-shadow(-10px 8px 22px rgba(0,0,0,.65));
-  transition:
-    width .52s cubic-bezier(.22,1,.36,1),
-    height .52s cubic-bezier(.22,1,.36,1),
-    border-radius .45s cubic-bezier(.22,1,.36,1),
-    transform .45s cubic-bezier(.22,1,.36,1),
-    background-color .4s ease,
-    border-color .4s ease,
-    filter .35s ease;
-  overflow:hidden;
+  transition:transform .42s var(--ease-out), filter .35s, opacity .28s ease;
 }
-.hobbies-shell__bg{
+.hobbies-trigger__bg{
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
-  transition:opacity .32s ease;
 }
-.hobbies-shell__stroke{
+.hobbies-trigger__stroke{
   stroke:rgba(232,168,73,.42); stroke-width:1.25;
   transition:stroke .3s, stroke-width .3s;
 }
-.hobbies-shell:hover{
+.hobbies-trigger:hover{
   transform:translate(-3px, -50%);
   filter:drop-shadow(-12px 10px 28px rgba(0,0,0,.72)) drop-shadow(0 0 14px rgba(232,168,73,.28));
 }
-.hobbies-shell:hover .hobbies-shell__stroke{
+.hobbies-trigger:hover .hobbies-trigger__stroke{
   stroke:rgba(247,201,121,.88); stroke-width:1.5;
 }
-/* Tucked state: hides toward right edge, leaving a sleek ~13px glowing handle */
-.hobbies-dock.is-tucked .hobbies-shell{
+.hobbies-dock.is-tucked .hobbies-trigger{
   transform:translate(calc(100% - 13px), -50%);
 }
-.hobbies-dock.is-tucked .hobbies-shell:hover{
+.hobbies-dock.is-tucked .hobbies-trigger:hover{
   transform:translate(calc(100% - 17px), -50%);
 }
-.hobbies-dock.is-tucked .hobbies-shell__stroke{
+.hobbies-dock.is-tucked .hobbies-trigger__stroke{
   stroke:rgba(247,201,121,.75);
 }
-/* Open state: the exact same shell expands smoothly outward from the right edge */
-.hobbies-dock.is-open .hobbies-shell{
-  width:min(336px, calc(100vw - 14px));
-  height:186px;
-  transform:translateY(-50%);
-  background:linear-gradient(155deg, rgba(34,25,16,.96), rgba(14,11,9,.98));
-  backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
-  border:1px solid rgba(232,168,73,.36); border-right:0;
-  border-radius:26px 0 0 26px;
-  filter:drop-shadow(-18px 20px 52px rgba(0,0,0,.82));
+.hobbies-dock.is-open .hobbies-trigger{
+  opacity:0; pointer-events:none; transform:translate(100%, -50%);
 }
-.hobbies-dock.is-open .hobbies-shell__bg{ opacity:0; }
 .hobbies-tab{
-  position:relative; z-index:2; width:48px; height:100%;
+  position:relative; z-index:1; width:100%; height:100%;
   cursor:pointer; background:none; border:0; color:var(--ink);
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
   padding:16px 4px 16px 10px;
-  transition:opacity .22s ease, transform .35s cubic-bezier(.22,1,.36,1);
-}
-.hobbies-dock.is-open .hobbies-tab{
-  opacity:0; pointer-events:none; transform:translateX(-14px);
 }
 .hobbies-tab__dot{
   width:6px; height:6px; border-radius:50%;
   background:#f7c979; box-shadow:0 0 10px #e8a849, 0 0 18px rgba(232,168,73,.55);
   transition:transform .3s var(--ease-out), box-shadow .3s;
 }
-.hobbies-shell:hover .hobbies-tab__dot{
+.hobbies-trigger:hover .hobbies-tab__dot{
   transform:scale(1.3);
   box-shadow:0 0 14px #f7c979, 0 0 24px rgba(247,201,121,.85);
 }
@@ -802,17 +778,22 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
   font:600 9.5px/1 var(--font-display); letter-spacing:.2em; color:#f7c979;
   transition:letter-spacing .35s var(--ease-out), color .25s;
 }
-.hobbies-shell:hover .hobbies-tab__text{
+.hobbies-trigger:hover .hobbies-tab__text{
   letter-spacing:.24em; color:#ffe0a3;
 }
 .hobbies-panel{
-  position:absolute; inset:0; z-index:1; padding:20px 22px;
-  display:flex; flex-direction:column; justify-content:center;
-  opacity:0; pointer-events:none; transform:translateX(22px);
-  transition:opacity .32s ease .12s, transform .48s cubic-bezier(.22,1,.36,1);
+  pointer-events:none; touch-action:pan-y;
+  position:fixed; right:0; top:50%;
+  width:min(328px, calc(100vw - 16px));
+  background:rgba(15,12,9,.96); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(232,168,73,.32); border-right:0;
+  border-radius:24px 0 0 24px; padding:22px;
+  box-shadow:-18px 24px 64px rgba(0,0,0,.8);
+  transform:translate(100%, -50%); opacity:0; visibility:hidden;
+  transition:transform .42s var(--ease-out), opacity .28s ease, visibility .28s;
 }
 .hobbies-dock.is-open .hobbies-panel{
-  opacity:1; pointer-events:auto; transform:translateX(0);
+  pointer-events:auto; transform:translate(0, -50%); opacity:1; visibility:visible;
 }
 .hobbies-panel__head{
   display:flex; justify-content:space-between; align-items:flex-start;
