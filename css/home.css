@@ -724,7 +724,25 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
 /* ── persistent side HOBBIES dock ─────────────────────────── */
 .hobbies-dock{
   position:fixed; right:14px; top:50%; transform:translateY(-50%);
-  z-index:60; display:flex; align-items:center; pointer-events:none;
+  z-index:60; display:flex; flex-direction:column; align-items:center; gap:8px; pointer-events:none;
+  transition:opacity .28s ease, transform .32s var(--ease-out);
+}
+.hobbies-dock.is-dismissed{ opacity:0; pointer-events:none; transform:translate(24px, -50%); }
+.hobbies-dock.is-dismissed *{ pointer-events:none !important; }
+.hobbies-tab__dismiss{
+  display:none; pointer-events:auto; cursor:pointer;
+  width:24px; height:24px; border-radius:50%;
+  background:rgba(20,16,12,.92); border:1px solid rgba(232,168,73,.35);
+  color:#f7c979; font-size:15px; line-height:1;
+  align-items:center; justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.5);
+  transition:background .2s, border-color .2s, transform .2s;
+}
+.hobbies-tab__dismiss:hover{ background:rgba(38,28,17,.98); border-color:#f7c979; transform:scale(1.08); }
+.hobbies-dock.is-open .hobbies-tab__dismiss{ opacity:0; pointer-events:none; }
+@media (max-width: 860px){
+  .hobbies-dock{ right:10px; }
+  .hobbies-tab__dismiss{ display:inline-flex; }
 }
 .hobbies-tab{
   pointer-events:auto; cursor:pointer; position:relative; overflow:hidden;
