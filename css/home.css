@@ -721,49 +721,42 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
 }
 
 
-/* ── persistent side HOBBIES dock ─────────────────────────── */
+/* ── persistent side HOBBIES dock (Android Game Center style) ─ */
 .hobbies-dock{
   position:fixed; inset:0; z-index:95; pointer-events:none;
 }
 .hobbies-trigger{
-  position:fixed; right:14px; top:50%; transform:translateY(-50%);
-  display:flex; flex-direction:column; align-items:center;
-  pointer-events:auto;
-  background:linear-gradient(180deg, rgba(28,21,14,.92), rgba(14,11,9,.94));
+  position:fixed; right:0; top:50%; transform:translateY(-50%);
+  pointer-events:auto; touch-action:pan-y; user-select:none;
+  background:linear-gradient(180deg, rgba(30,22,14,.92), rgba(14,11,9,.95));
   backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(232,168,73,.34);
-  border-radius:999px;
-  box-shadow:0 12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,224,170,.16);
+  border:1px solid rgba(232,168,73,.34); border-right:0;
+  border-radius:18px 0 0 18px;
+  box-shadow:-10px 12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,224,170,.16);
   overflow:hidden;
-  transition:transform .38s var(--ease-out), border-color .3s, box-shadow .35s, opacity .28s ease;
+  transition:transform .42s var(--ease-out), border-color .3s, box-shadow .35s, opacity .28s ease;
 }
 .hobbies-trigger:hover{
-  transform:translate(-5px, -50%) scale(1.03);
   border-color:rgba(247,201,121,.75);
-  box-shadow:0 16px 42px rgba(0,0,0,.65), 0 0 26px rgba(232,168,73,.26), inset 0 1px 0 rgba(255,224,170,.28);
+  box-shadow:-12px 14px 40px rgba(0,0,0,.65), 0 0 26px rgba(232,168,73,.25), inset 0 1px 0 rgba(255,224,170,.28);
 }
-.hobbies-dock.is-open .hobbies-trigger,
-.hobbies-dock.is-dismissed .hobbies-trigger{
-  opacity:0; pointer-events:none; transform:translate(20px, -50%) scale(.92);
+/* Tucked state: hides toward right edge, leaving a sleek ~10px glowing handle */
+.hobbies-dock.is-tucked .hobbies-trigger{
+  transform:translate(calc(100% - 11px), -50%);
+  border-color:rgba(247,201,121,.55);
+  box-shadow:-4px 0 20px rgba(232,168,73,.3);
 }
-.hobbies-tab__dismiss{
-  display:none; cursor:pointer; background:none; border:0;
-  border-bottom:1px solid rgba(232,168,73,.18);
-  width:100%; padding:9px 0 7px;
-  color:rgba(247,201,121,.7); font-size:14px; line-height:1;
-  align-items:center; justify-content:center;
-  transition:color .2s, background .2s;
+.hobbies-dock.is-tucked .hobbies-trigger:hover{
+  transform:translate(calc(100% - 15px), -50%);
 }
-.hobbies-tab__dismiss:hover{ color:#ffe0a3; background:rgba(232,168,73,.12); }
-@media (max-width: 860px){
-  .hobbies-trigger{ right:10px; }
-  .hobbies-tab__dismiss{ display:flex; }
+.hobbies-dock.is-open .hobbies-trigger{
+  opacity:0; pointer-events:none; transform:translate(100%, -50%);
 }
 .hobbies-tab{
   cursor:pointer; position:relative; overflow:hidden;
   background:none; border:0; color:var(--ink);
-  display:flex; flex-direction:column; align-items:center; gap:11px;
-  padding:16px 11px 18px;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  padding:16px 11px 18px 13px;
 }
 .hobbies-tab::before{
   content:""; position:absolute; inset:-40% -80%;
@@ -772,6 +765,15 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
   pointer-events:none;
 }
 .hobbies-trigger:hover .hobbies-tab::before{ transform:translateY(-100%); }
+.hobbies-tab__grip{
+  position:absolute; left:4px; top:50%; transform:translateY(-50%);
+  width:2.5px; height:24px; border-radius:999px;
+  background:rgba(247,201,121,.45);
+  transition:background .3s, height .3s;
+}
+.hobbies-dock.is-tucked .hobbies-tab__grip{
+  background:#f7c979; height:34px; box-shadow:0 0 10px #e8a849;
+}
 .hobbies-tab__dot{
   width:7px; height:7px; border-radius:50%;
   background:#f7c979; box-shadow:0 0 10px #e8a849, 0 0 18px rgba(232,168,73,.55);
@@ -787,10 +789,11 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
   transition:letter-spacing .35s var(--ease-out), color .25s;
 }
 .hobbies-trigger:hover .hobbies-tab__text{
-  letter-spacing:.28em; color:#ffe0a3;
+  letter-spacing:.26em; color:#ffe0a3;
 }
 .hobbies-panel{
-  pointer-events:none; position:fixed; right:16px; top:50%;
+  pointer-events:none; touch-action:pan-y;
+  position:fixed; right:16px; top:50%;
   width:min(320px, calc(100vw - 32px));
   background:rgba(15,12,9,.96); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
   border:1px solid rgba(232,168,73,.3); border-radius:22px; padding:20px;

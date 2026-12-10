@@ -474,9 +474,9 @@
 </svg>
 
 <aside class="hobbies-dock" id="hobbies-dock" aria-label="Hobbies">
-  <div class="hobbies-trigger">
-    <button class="hobbies-tab__dismiss" id="hobbies-dismiss" type="button" aria-label="Hide hobbies button">×</button>
+  <div class="hobbies-trigger" id="hobbies-trigger">
     <button class="hobbies-tab" id="hobbies-tab" type="button" aria-expanded="false" aria-controls="hobbies-panel">
+      <span class="hobbies-tab__grip" aria-hidden="true"></span>
       <span class="hobbies-tab__dot" aria-hidden="true"></span>
       <span class="hobbies-tab__text">HOBBIES</span>
     </button>
@@ -510,24 +510,76 @@
 <script>
 (function () {
   var dock = document.getElementById('hobbies-dock');
+  var trigger = document.getElementById('hobbies-trigger');
   var tab = document.getElementById('hobbies-tab');
   var close = document.getElementById('hobbies-close');
-  var dismiss = document.getElementById('hobbies-dismiss');
   var panel = document.getElementById('hobbies-panel');
-  if (!dock || !tab || !panel) return;
+  if (!dock || !trigger || !tab || !panel) return;
+
   function setOpen(on) {
     dock.classList.toggle('is-open', on);
+    if (on) dock.classList.remove('is-tucked');
     tab.setAttribute('aria-expanded', on ? 'true' : 'false');
     panel.setAttribute('aria-hidden', on ? 'false' : 'true');
   }
-  tab.addEventListener('click', function () { setOpen(!dock.classList.contains('is-open')); });
-  if (close) close.addEventListener('click', function () { setOpen(false); });
-  if (dismiss) dismiss.addEventListener('click', function (e) {
-    e.stopPropagation();
-    dock.classList.add('is-dismissed');
+
+  function setTucked(on) {
+    if (on) setOpen(false);
+    dock.classList.toggle('is-tucked', on);
+  }
+
+  // Swipe / drag support (touch + mouse) like Android Game Center edge handle
+  var startX = 0, startY = 0, dragging = false, moved = false;
+
+  trigger.addEventListener('pointerdown', function (e) {
+    if (e.button && e.button !== 0) return;
+    startX = e.clientX;
+    startY = e.clientY;
+    dragging = true;
+    moved = false;
   });
+
+  window.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - startX;
+    var dy = e.clientY - startY;
+    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+      moved = true;
+      if (dx > 22 && !dock.classList.contains('is-tucked')) {
+        setTucked(true);
+        dragging = false;
+      } else if (dx < -18 && dock.classList.contains('is-tucked')) {
+        setTucked(false);
+        dragging = false;
+      }
+    }
+  });
+
+  window.addEventListener('pointerup', function () { dragging = false; });
+  window.addEventListener('pointercancel', function () { dragging = false; });
+
+  tab.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (moved) { moved = false; return; }
+    if (dock.classList.contains('is-tucked')) {
+      setTucked(false);
+      return;
+    }
+    setOpen(!dock.classList.contains('is-open'));
+  });
+
+  // Swipe right on open panel to close it
+  var pStartX = 0;
+  panel.addEventListener('pointerdown', function (e) { pStartX = e.clientX; });
+  panel.addEventListener('pointerup', function (e) {
+    if (e.clientX - pStartX > 45) setOpen(false);
+  });
+
+  if (close) close.addEventListener('click', function (e) { e.stopPropagation(); setOpen(false); });
   document.addEventListener('click', function (e) {
-    if (dock.classList.contains('is-open') && !dock.contains(e.target)) setOpen(false);
+    if (dock.classList.contains('is-open') && !panel.contains(e.target) && !trigger.contains(e.target)) {
+      setOpen(false);
+    }
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && dock.classList.contains('is-open')) setOpen(false);
