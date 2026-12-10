@@ -721,58 +721,58 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
 }
 
 
-/* ── persistent side HOBBIES dock (Android Game Center style) ─ */
+/* ── persistent side HOBBIES dock (flared edge handle) ────── */
 .hobbies-dock{
   position:fixed; inset:0; z-index:95; pointer-events:none;
 }
 .hobbies-trigger{
   position:fixed; right:0; top:50%; transform:translateY(-50%);
+  width:56px; height:184px;
   pointer-events:auto; touch-action:pan-y; user-select:none;
-  background:linear-gradient(180deg, rgba(30,22,14,.92), rgba(14,11,9,.95));
-  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(232,168,73,.34); border-right:0;
-  border-radius:18px 0 0 18px;
-  box-shadow:-10px 12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,224,170,.16);
-  overflow:hidden;
-  transition:transform .42s var(--ease-out), border-color .3s, box-shadow .35s, opacity .28s ease;
+  filter:drop-shadow(-10px 8px 22px rgba(0,0,0,.65));
+  transition:transform .42s var(--ease-out), filter .35s, opacity .28s ease;
+}
+.hobbies-trigger__bg{
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.hobbies-trigger__stroke{
+  stroke:rgba(232,168,73,.42); stroke-width:1.25;
+  transition:stroke .3s, stroke-width .3s;
 }
 .hobbies-trigger:hover{
-  border-color:rgba(247,201,121,.75);
-  box-shadow:-12px 14px 40px rgba(0,0,0,.65), 0 0 26px rgba(232,168,73,.25), inset 0 1px 0 rgba(255,224,170,.28);
+  transform:translate(-3px, -50%);
+  filter:drop-shadow(-12px 10px 28px rgba(0,0,0,.72)) drop-shadow(0 0 14px rgba(232,168,73,.28));
 }
-/* Tucked state: hides toward right edge, leaving a sleek ~10px glowing handle */
+.hobbies-trigger:hover .hobbies-trigger__stroke{
+  stroke:rgba(247,201,121,.88); stroke-width:1.5;
+}
+/* Tucked state: hides toward right edge, leaving a sleek ~12px glowing handle */
 .hobbies-dock.is-tucked .hobbies-trigger{
-  transform:translate(calc(100% - 11px), -50%);
-  border-color:rgba(247,201,121,.55);
-  box-shadow:-4px 0 20px rgba(232,168,73,.3);
+  transform:translate(calc(100% - 13px), -50%);
 }
 .hobbies-dock.is-tucked .hobbies-trigger:hover{
-  transform:translate(calc(100% - 15px), -50%);
+  transform:translate(calc(100% - 17px), -50%);
+}
+.hobbies-dock.is-tucked .hobbies-trigger__stroke{
+  stroke:rgba(247,201,121,.75);
 }
 .hobbies-dock.is-open .hobbies-trigger{
   opacity:0; pointer-events:none; transform:translate(100%, -50%);
 }
 .hobbies-tab{
-  cursor:pointer; position:relative; overflow:hidden;
-  background:none; border:0; color:var(--ink);
-  display:flex; flex-direction:column; align-items:center; gap:10px;
-  padding:16px 11px 18px 13px;
+  position:relative; z-index:1; width:100%; height:100%;
+  cursor:pointer; background:none; border:0; color:var(--ink);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  padding:24px 6px 24px 12px;
 }
-.hobbies-tab::before{
-  content:""; position:absolute; inset:-40% -80%;
-  background:linear-gradient(120deg, transparent 35%, rgba(247,201,121,.22) 50%, transparent 65%);
-  transform:translateY(100%); transition:transform .65s var(--ease-out);
-  pointer-events:none;
-}
-.hobbies-trigger:hover .hobbies-tab::before{ transform:translateY(-100%); }
 .hobbies-tab__grip{
-  position:absolute; left:4px; top:50%; transform:translateY(-50%);
+  position:absolute; left:11px; top:50%; transform:translateY(-50%);
   width:2.5px; height:24px; border-radius:999px;
-  background:rgba(247,201,121,.45);
-  transition:background .3s, height .3s;
+  background:rgba(247,201,121,.38);
+  transition:background .3s, height .3s, box-shadow .3s;
 }
 .hobbies-dock.is-tucked .hobbies-tab__grip{
-  background:#f7c979; height:34px; box-shadow:0 0 10px #e8a849;
+  background:#f7c979; height:36px; box-shadow:0 0 10px #e8a849;
 }
 .hobbies-tab__dot{
   width:7px; height:7px; border-radius:50%;
@@ -785,7 +785,7 @@ button.btn{ cursor:pointer; font-family:var(--font-body); }
 }
 .hobbies-tab__text{
   writing-mode:vertical-rl; transform:rotate(180deg);
-  font:600 10.5px/1 var(--font-display); letter-spacing:.22em; color:#f7c979;
+  font:600 10px/1 var(--font-display); letter-spacing:.22em; color:#f7c979;
   transition:letter-spacing .35s var(--ease-out), color .25s;
 }
 .hobbies-trigger:hover .hobbies-tab__text{

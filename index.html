@@ -475,6 +475,17 @@
 
 <aside class="hobbies-dock" id="hobbies-dock" aria-label="Hobbies">
   <div class="hobbies-trigger" id="hobbies-trigger">
+    <svg class="hobbies-trigger__bg" viewBox="0 0 56 184" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="hobbies-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#221910" stop-opacity="0.95"/>
+          <stop offset="50%" stop-color="#14100b" stop-opacity="0.96"/>
+          <stop offset="100%" stop-color="#1b140d" stop-opacity="0.95"/>
+        </linearGradient>
+      </defs>
+      <path class="hobbies-trigger__fill" d="M56,0 C56,22 6,22 6,46 L6,138 C6,162 56,162 56,184 Z" fill="url(#hobbies-grad)"/>
+      <path class="hobbies-trigger__stroke" d="M56,0 C56,22 6,22 6,46 L6,138 C6,162 56,162 56,184" fill="none"/>
+    </svg>
     <button class="hobbies-tab" id="hobbies-tab" type="button" aria-expanded="false" aria-controls="hobbies-panel">
       <span class="hobbies-tab__grip" aria-hidden="true"></span>
       <span class="hobbies-tab__dot" aria-hidden="true"></span>
