@@ -192,6 +192,42 @@ body.vyliria-page {
   fill: currentColor;
 }
 
+.v-play-ico {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.v-play-ico svg {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v-ico-pause {
+  opacity: 0;
+  transform: scale(0.45) rotate(-35deg);
+}
+
+#v-play.is-playing {
+  border-color: var(--v-amber);
+  background: rgba(232, 168, 73, 0.14);
+  color: var(--v-amber-bright);
+  box-shadow: 0 0 24px rgba(232, 168, 73, 0.18);
+}
+
+#v-play.is-playing .v-ico-play {
+  opacity: 0;
+  transform: scale(0.45) rotate(35deg);
+}
+
+#v-play.is-playing .v-ico-pause {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
 /* ── Turntable / Vinyl Stage ─────────────────────────────────────────────── */
 .v-stage {
   position: relative;

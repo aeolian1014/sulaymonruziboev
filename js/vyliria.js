@@ -49,6 +49,10 @@
     playing = on;
     if (disc) disc.classList.toggle('is-playing', on);
     if (arm) arm.classList.toggle('is-playing', on);
+    if (playBtn) {
+      playBtn.classList.toggle('is-playing', on);
+      playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
     if (playLabel) playLabel.textContent = on ? 'Pause track' : 'Play "The Lights Are Still On"';
   }
 

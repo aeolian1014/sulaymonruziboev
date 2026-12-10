@@ -12,7 +12,7 @@
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/home.css?v=4" />
-<link rel="stylesheet" href="css/vyliria.css?v=3" />
+<link rel="stylesheet" href="css/vyliria.css?v=4" />
 </head>
 <body class="vyliria-page">
 
@@ -87,8 +87,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7s-.2-1.7-1-2.4c-.9-1-1.9-1-2.4-1C16.2 3.3 12 3.3 12 3.3h0s-4.2 0-7.6.3c-.5 0-1.5 0-2.4 1C1.2 5.3 1 7 1 7S.8 9 .8 11v2c0 2 .2 4 .2 4s.2 1.7 1 2.4c.9 1 2.1.9 2.6 1 1.9.2 7.4.3 7.4.3s4.2 0 7.6-.3c.5 0 1.5 0 2.4-1 .8-.7 1-2.4 1-2.4s.2-2 .2-4v-2c0-2-.2-4-.2-4ZM9.7 15.2V8.8l6.3 3.2-6.3 3.2Z"/></svg>
           <span>Listen on YouTube (@vyliria)</span>
         </a>
-        <button class="v-btn v-btn--ghost" type="button" id="v-play">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <button class="v-btn v-btn--ghost" type="button" id="v-play" aria-pressed="false">
+          <span class="v-play-ico" aria-hidden="true">
+            <svg class="v-ico-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="v-ico-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+          </span>
           <span id="v-play-label">Play "The Lights Are Still On"</span>
         </button>
       </div>
@@ -289,7 +292,7 @@
 
 <script src="js/vendor/motion.js"></script>
 <script src="js/home.js"></script>
-<script src="js/vyliria.js"></script>
+<script src="js/vyliria.js?v=2"></script>
 <script type="module" src="js/cursor.js?v=2"></script>
 </body>
 </html>
