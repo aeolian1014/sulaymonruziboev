@@ -19,10 +19,16 @@
   if (old) old.remove();
 
   /* ---- tokens the trail and the splash draw from ------------------------- */
-  var TRAIL = ['{', '}', '(', ')', '<', '>', '/', ';', '=', '=>', '&&', '||',
-               'const', 'let', '::', '//', '[]', '0', '1', '*', '+', '.', '#'];
-  var SPLASH = ['{', '}', '<', '>', '/', ';', '=', '=>', '(', ')', '!', '&',
-                '|', '#', '*', '+', '$', '%', '::', '<>'];
+  var IS_MUSIC = document.body.classList.contains('vyliria-page') ||
+                 document.documentElement.dataset.cursorTheme === 'music';
+  var TRAIL = IS_MUSIC
+    ? ['♪', '♫', '♩', '♬', '♭', '♯', '𝄞', '•']
+    : ['{', '}', '(', ')', '<', '>', '/', ';', '=', '=>', '&&', '||',
+       'const', 'let', '::', '//', '[]', '0', '1', '*', '+', '.', '#'];
+  var SPLASH = IS_MUSIC
+    ? ['♪', '♫', '♩', '♬', '♭', '♯', '𝄞', '✦']
+    : ['{', '}', '<', '>', '/', ';', '=', '=>', '(', ')', '!', '&',
+       '|', '#', '*', '+', '$', '%', '::', '<>'];
   var HUES = ['var(--accent, #6a3bff)', 'var(--accent-2, #00c2ff)', 'var(--accent-3, #ff4d9d)'];
   var pick = function (a) { return a[(Math.random() * a.length) | 0]; };
 
@@ -93,7 +99,7 @@
 
     scene.add(new THREE.AmbientLight(0xffffff, 0.5));
     var key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(-7, 11, 13); scene.add(key);
-    var fill = new THREE.DirectionalLight(0x8a63ff, 0.7); fill.position.set(9, -4, 7); scene.add(fill);
+    var fill = new THREE.DirectionalLight(IS_MUSIC ? 0xe8a849 : 0x8a63ff, 0.7); fill.position.set(9, -4, 7); scene.add(fill);
     var rim  = new THREE.DirectionalLight(0xffffff, 0.45); rim.position.set(3, -2, -9); scene.add(rim);
 
     var spinG = new THREE.Group();            // rolls about the shaft
